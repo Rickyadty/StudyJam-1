@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:mobile_satu/halo.dart';
+import 'package:mobile_satu/profil.dart';
 
 void main() {
   runApp(const MyApp());
@@ -22,11 +24,9 @@ class MyApp extends StatelessWidget {
 }
 
 class ProfilPage extends StatelessWidget {
-  const ProfilPage({super.key});
+  const ProfilPage({super.key, this.profil = profilUtama});
 
-  final String nama = 'Ricky Aditya';
-  final String programStudi = 'Sistem Informasi';
-  final String semester = 'Semester 1';
+  final Profil profil;
 
   @override
   Widget build(BuildContext context) {
@@ -54,10 +54,18 @@ class ProfilPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  nama,
+                  profil.nama,
                   textAlign: TextAlign.center,
                   style: textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  buatSapaan(profil.nama),
+                  textAlign: TextAlign.center,
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.primary,
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -75,7 +83,7 @@ class ProfilPage extends StatelessWidget {
                           color: colorScheme.primary,
                         ),
                         title: const Text('Program Studi'),
-                        subtitle: Text(programStudi),
+                        subtitle: Text(profil.programStudi),
                       ),
                       const Divider(height: 1, indent: 16, endIndent: 16),
                       ListTile(
@@ -84,7 +92,7 @@ class ProfilPage extends StatelessWidget {
                           color: colorScheme.primary,
                         ),
                         title: const Text('Semester'),
-                        subtitle: Text(semester),
+                        subtitle: Text(profil.semester),
                       ),
                     ],
                   ),
